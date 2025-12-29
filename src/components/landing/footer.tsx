@@ -29,15 +29,22 @@ export function Footer() {
   ];
 
   return (
-    <footer className="w-full border-t border-border/50 bg-background">
+    <footer className="w-full border-t">
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center space-x-2">
-              <CodeXml className="h-8 w-8 text-accent" />
-              <span className="font-headline text-xl font-bold">
-                Ananthi Digital Edge
-              </span>
+              <div className="rounded-md bg-primary p-2">
+                <CodeXml className="h-6 w-6 text-primary-foreground" />
+              </div>
+              <div>
+                <span className="block font-headline text-xl font-bold text-primary">
+                  Ananthi Software
+                </span>
+                <span className="block text-sm text-muted-foreground">
+                  Solutions
+                </span>
+              </div>
             </Link>
             <p className="max-w-xs text-muted-foreground">
               Low-cost, high-security custom software solutions to elevate your
@@ -54,7 +61,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground transition-colors hover:text-accent"
+                    className="text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -74,7 +81,7 @@ export function Footer() {
                   key={social.label}
                   variant="outline"
                   size="icon"
-                  className="bg-secondary text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                  className="text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   <a href={social.href} aria-label={social.label}>
                     {social.icon}
@@ -85,9 +92,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border/50 pt-8 text-center">
+        <div className="mt-12 border-t pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Ananthi Digital Edge. All rights
+            © {new Date().getFullYear()} Ananthi Software Solutions. All rights
             reserved.
           </p>
         </div>

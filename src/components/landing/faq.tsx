@@ -58,7 +58,7 @@ export function Faq() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border-border/50"
+                className="border-b"
               >
                 <AccordionTrigger className="text-left font-headline text-lg hover:no-underline">
                   {faq.question}

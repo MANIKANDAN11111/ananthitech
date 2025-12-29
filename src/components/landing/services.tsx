@@ -4,19 +4,19 @@ import { AnimateOnScroll } from '../animate-on-scroll';
 
 const services = [
   {
-    icon: <Globe className="h-10 w-10 text-accent" />,
+    icon: <Globe className="h-10 w-10 text-primary" />,
     title: 'Website Development',
     description:
       'Crafting responsive, visually stunning websites that build trust and drive engagement, tailored to your brand.',
   },
   {
-    icon: <Smartphone className="h-10 w-10 text-accent" />,
+    icon: <Smartphone className="h-10 w-10 text-primary" />,
     title: 'Mobile App Development',
     description:
       'Building intuitive and powerful mobile applications for iOS and Android to connect with your customers on the go.',
   },
   {
-    icon: <ReceiptText className="h-10 w-10 text-accent" />,
+    icon: <ReceiptText className="h-10 w-10 text-primary" />,
     title: 'Customized Billing Software',
     description:
       'Developing secure, low-cost billing software solutions designed to streamline your operations and improve cash flow.',
@@ -25,7 +25,7 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="w-full py-20 md:py-32">
+    <section id="services" className="w-full bg-secondary/30 py-20 md:py-32">
       <div className="container">
         <div className="text-center">
           <AnimateOnScroll animationClass="animate-fade-in-up">
@@ -47,9 +47,9 @@ export function Services() {
               animationClass="animate-fade-in-up"
               delay={`${index * 0.2 + 0.4}s`}
             >
-              <Card className="h-full transform-gpu border-border/50 bg-secondary/30 transition-all duration-300 hover:-translate-y-2 hover:bg-secondary/50 hover:shadow-2xl hover:shadow-accent/10">
+              <Card className="h-full transform-gpu border-border/50 bg-card transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <CardHeader className="items-center text-center">
-                  <div className="mb-4 rounded-full bg-background p-4">
+                  <div className="mb-4 rounded-full bg-primary/10 p-4">
                     {service.icon}
                   </div>
                   <CardTitle className="font-headline text-xl">

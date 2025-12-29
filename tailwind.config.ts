@@ -18,7 +18,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['"Inter"', 'sans-serif'],
-        headline: ['"Inter"', 'sans-serif'],
+        headline: ['"DM Serif Display"', 'serif'],
         code: ['"Roboto Mono"', 'monospace'],
       },
       colors: {
@@ -93,13 +93,13 @@ export default {
             '--tw-prose-body': theme('colors.muted.foreground'),
             '--tw-prose-headings': theme('colors.foreground'),
             '--tw-prose-lead': theme('colors.muted.foreground'),
-            '--tw-prose-links': theme('colors.accent.DEFAULT'),
+            '--tw-prose-links': theme('colors.primary'),
             '--tw-prose-bold': theme('colors.foreground'),
             '--tw-prose-counters': theme('colors.muted.foreground'),
             '--tw-prose-bullets': theme('colors.muted.foreground'),
             '--tw-prose-hr': theme('colors.border'),
             '--tw-prose-quotes': theme('colors.foreground'),
-            '--tw-prose-quote-borders': theme('colors.accent.DEFAULT'),
+            '--tw-prose-quote-borders': theme('colors.primary'),
             '--tw-prose-captions': theme('colors.muted.foreground'),
             '--tw-prose-code': theme('colors.foreground'),
             '--tw-prose-pre-code': theme('colors.foreground'),

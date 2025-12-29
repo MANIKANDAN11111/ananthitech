@@ -26,7 +26,7 @@ const projects = [
     description:
       'A cross-platform mobile app for tracking workouts, meals, and progress with social features.',
     testimonial:
-      '"Ananthi Digital Edge understood our vision perfectly. The app is a huge hit with our users."',
+      '"Ananthi Software Solutions understood our vision perfectly. The app is a huge hit with our users."',
     client: '- Founder, FitLife',
   },
   {
@@ -66,7 +66,7 @@ export function Portfolio() {
                 animationClass="animate-fade-in-up"
                 delay={`${index * 0.2 + 0.4}s`}
               >
-                <Card className="flex h-full flex-col overflow-hidden border-border/50 bg-secondary/30 transition-shadow duration-300 hover:shadow-2xl hover:shadow-accent/10">
+                <Card className="flex h-full flex-col overflow-hidden border bg-card transition-shadow duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                   {image && (
                     <div className="relative h-48 w-full">
                       <Image
@@ -86,7 +86,7 @@ export function Portfolio() {
                     <CardDescription>{project.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <blockquote className="border-l-4 border-accent pl-4 italic text-muted-foreground">
+                    <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
                       {project.testimonial}
                     </blockquote>
                   </CardContent>

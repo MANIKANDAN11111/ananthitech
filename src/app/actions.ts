@@ -6,10 +6,10 @@ import { aiPoweredInitialResponse } from '@/ai/flows/ai-powered-initial-response
 export async function submitInquiryAndGetAIResponse(
   inquiry: string
 ): Promise<{ response?: string; error?: string }> {
-  if (!inquiry || inquiry.length < 10) {
+  if (!inquiry) {
     return {
       error:
-        'Invalid inquiry. Please ensure your message is at least 10 characters long.',
+        'Invalid inquiry. Please ensure your message is valid.',
     };
   }
 

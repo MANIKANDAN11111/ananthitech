@@ -3,19 +3,19 @@ import { AnimateOnScroll } from '../animate-on-scroll';
 
 const securityFeatures = [
   {
-    icon: <ShieldCheck className="h-8 w-8 text-accent" />,
+    icon: <ShieldCheck className="h-8 w-8 text-primary" />,
     title: 'Data Encryption',
     description:
       'We implement end-to-end encryption for all data in transit and at rest, ensuring your information is always protected.',
   },
   {
-    icon: <DatabaseZap className="h-8 w-8 text-accent" />,
+    icon: <DatabaseZap className="h-8 w-8 text-primary" />,
     title: 'Secure Architecture',
     description:
       'Our solutions are built on a secure foundation, following industry best practices to prevent vulnerabilities.',
   },
   {
-    icon: <LockKeyhole className="h-8 w-8 text-accent" />,
+    icon: <LockKeyhole className="h-8 w-8 text-primary" />,
     title: 'Regular Audits',
     description:
       'We conduct regular security audits and penetration testing to proactively identify and address potential threats.',
@@ -29,7 +29,7 @@ export function Security() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="space-y-4">
             <AnimateOnScroll animationClass="animate-fade-in-up">
-              <span className="rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
                 Security First
               </span>
             </AnimateOnScroll>
@@ -55,7 +55,7 @@ export function Security() {
                 delay={`${index * 0.2 + 0.6}s`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="mt-1 flex-shrink-0 rounded-lg bg-secondary p-3">
+                  <div className="mt-1 flex-shrink-0 rounded-lg bg-background p-3 shadow-md">
                     {feature.icon}
                   </div>
                   <div>

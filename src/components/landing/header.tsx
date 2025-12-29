@@ -32,84 +32,55 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const NavLinksContent = ({ isMobile = false }) => (
+  const NavLinksContent = () => (
     <>
-      {navLinks.map((link, i) => (
-        <AnimateIn
-          key={link.href}
-          show={!isMobile}
-          delay={prefersReducedMotion ? 0 : i * 100}
-        >
-          <Button asChild variant="link" className="text-lg md:text-sm">
-            <Link
-              href={link.href}
-              className="font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          </Button>
-        </AnimateIn>
+      {navLinks.map((link) => (
+        <Button asChild variant="link" key={link.href}>
+          <Link
+            href={link.href}
+            className="text-muted-foreground transition-colors hover:text-primary"
+          >
+            {link.label}
+          </Link>
+        </Button>
       ))}
     </>
   );
 
-  const AnimateIn = ({
-    children,
-    show,
-    delay,
-  }: {
-    children: React.ReactNode;
-    show: boolean;
-    delay: number;
-  }) => (
-    <div
-      style={
-        {
-          '--delay': `${delay}ms`,
-          '--translate-y': '20px',
-        } as React.CSSProperties
-      }
-      className={cn(
-        'transform-gpu transition-all duration-500 ease-out',
-        show
-          ? 'translate-y-0 opacity-100'
-          : 'translate-y-[var(--translate-y)] opacity-0'
-      )}
-    >
-      {children}
-    </div>
-  );
 
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full border-b border-transparent transition-all duration-300',
+        'sticky top-0 z-50 w-full border-b transition-all duration-300',
         scrolled
           ? 'border-border bg-background/80 backdrop-blur-sm'
-          : 'bg-transparent'
+          : 'border-transparent bg-background'
       )}
     >
       <div className="container flex h-20 items-center">
-        <AnimateIn show={true} delay={0}>
-          <Link href="/" className="flex items-center space-x-2">
-            <CodeXml className="h-8 w-8 text-accent" />
-            <span className="hidden font-headline text-xl font-bold sm:inline-block">
-              Ananthi Digital Edge
+        <Link href="/" className="flex items-center space-x-2">
+          <div className="rounded-md bg-primary p-2">
+            <CodeXml className="h-6 w-6 text-primary-foreground" />
+          </div>
+          <div>
+            <span className="hidden font-headline text-xl font-bold text-primary sm:inline-block">
+              Ananthi Software
             </span>
-          </Link>
-        </AnimateIn>
-        <nav className="hidden items-center space-x-1 md:ml-6 md:flex">
+             <span className="hidden sm:inline-block text-sm text-muted-foreground">
+                  Solutions
+                </span>
+          </div>
+        </Link>
+        <nav className="hidden items-center space-x-1 md:ml-auto md:flex">
           <NavLinksContent />
         </nav>
-        <div className="flex flex-1 items-center justify-end gap-2">
+        <div className="flex flex-1 items-center justify-end gap-2 md:flex-none">
           <div className="hidden md:block">
-            <AnimateIn show={true} delay={prefersReducedMotion ? 0 : 500}>
-              <Button asChild>
-                <Link href="#contact">
-                  Get a Quote <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </AnimateIn>
+            <Button asChild>
+              <Link href="#contact">
+                Get Free Quote <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
           <Sheet>
             <SheetTrigger asChild>
@@ -122,10 +93,17 @@ export function Header() {
               <div className="flex flex-col p-6">
                 <SheetClose asChild>
                   <Link href="/" className="mb-8 flex items-center space-x-2">
-                    <CodeXml className="h-8 w-8 text-accent" />
-                    <span className="font-headline text-xl font-bold">
-                      Ananthi Digital Edge
-                    </span>
+                     <div className="rounded-md bg-primary p-2">
+                        <CodeXml className="h-6 w-6 text-primary-foreground" />
+                      </div>
+                      <div>
+                        <span className="font-headline text-xl font-bold text-primary">
+                          Ananthi Software
+                        </span>
+                        <span className="block text-sm text-muted-foreground">
+                          Solutions
+                        </span>
+                      </div>
                   </Link>
                 </SheetClose>
                 <nav className="flex flex-col items-start space-y-4">

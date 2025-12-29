@@ -82,7 +82,7 @@ export function Careers() {
             You can also send your resume to{' '}
             <a
               href="mailto:ananthitechnologies@gmail.com"
-              className="text-accent underline"
+              className="text-primary underline"
             >
               ananthitechnologies@gmail.com
             </a>
@@ -95,7 +95,7 @@ export function Careers() {
           delay="0.2s"
           className="mx-auto mt-12 max-w-xl"
         >
-          <div className="rounded-lg border bg-background/50 p-8 shadow-2xl backdrop-blur-sm">
+          <div className="rounded-lg border bg-card p-8 shadow-lg">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -106,7 +106,7 @@ export function Careers() {
                       <FormItem>
                         <FormLabel>Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Jane Doe" {...field} className="bg-secondary/50" />
+                          <Input placeholder="Jane Doe" {...field} className="bg-background" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -123,7 +123,7 @@ export function Careers() {
                             type="email"
                             placeholder="you@example.com"
                             {...field}
-                            className="bg-secondary/50"
+                            className="bg-background"
                           />
                         </FormControl>
                         <FormMessage />
@@ -139,7 +139,7 @@ export function Careers() {
                       <FormLabel>Position</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-secondary/50">
+                          <SelectTrigger className="bg-background">
                             <SelectValue placeholder="Select a role" />
                           </SelectTrigger>
                         </FormControl>
@@ -165,7 +165,7 @@ export function Careers() {
                         <Input
                           placeholder="https://your-portfolio.com"
                           {...field}
-                          className="bg-secondary/50"
+                          className="bg-background"
                         />
                       </FormControl>
                       <FormMessage />
@@ -182,7 +182,7 @@ export function Careers() {
                         <Input
                           type="file"
                           accept=".pdf,.doc,.docx"
-                          className="bg-secondary/50 file:text-foreground"
+                          className="bg-background file:text-foreground"
                           onChange={(e) => field.onChange(e.target.files)}
                         />
                       </FormControl>
@@ -199,7 +199,7 @@ export function Careers() {
                       <FormControl>
                         <Textarea
                           placeholder="Why are you a great fit for our team?"
-                          className="min-h-[120px] bg-secondary/50"
+                          className="min-h-[120px] bg-background"
                           {...field}
                         />
                       </FormControl>

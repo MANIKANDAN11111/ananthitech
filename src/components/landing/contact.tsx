@@ -29,13 +29,11 @@ import { submitInquiryAndGetAIResponse } from '@/app/actions';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  subject: z
-    .string()
-    .min(5, { message: 'Subject must be at least 5 characters.' }),
+  phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
+  email: z.string().email({ message: 'Please enter a valid email address.' }).optional().or(z.literal('')),
   message: z
     .string()
-    .min(10, { message: 'Message must be at least 10 characters.' }),
+    .min(10, { message: 'Message must be at least 10 characters.' }).optional().or(z.literal('')),
 });
 
 export function Contact() {
@@ -47,8 +45,8 @@ export function Contact() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
+      phone: '',
       email: '',
-      subject: '',
       message: '',
     },
   });
@@ -57,7 +55,9 @@ export function Contact() {
     setIsLoading(true);
     setFormError(null);
 
-    const result = await submitInquiryAndGetAIResponse(values.message);
+    const inquiryMessage = values.message || `Contact request from ${values.name}`;
+
+    const result = await submitInquiryAndGetAIResponse(inquiryMessage);
     setIsLoading(false);
 
     if (result.error) {
@@ -90,7 +90,7 @@ export function Contact() {
             delay="0.2s"
             className="mx-auto mt-12 max-w-xl"
           >
-            <div className="rounded-lg border bg-secondary/30 p-8 shadow-2xl backdrop-blur-sm">
+            <div className="rounded-lg border bg-card p-8 shadow-lg">
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
@@ -102,12 +102,12 @@ export function Contact() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name</FormLabel>
+                          <FormLabel>Full Name*</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="John Doe"
                               {...field}
-                              className="bg-background/50"
+                              className="bg-background"
                             />
                           </FormControl>
                           <FormMessage />
@@ -116,16 +116,16 @@ export function Contact() {
                     />
                     <FormField
                       control={form.control}
-                      name="email"
+                      name="phone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email Address</FormLabel>
+                          <FormLabel>Phone Number*</FormLabel>
                           <FormControl>
                             <Input
-                              type="email"
-                              placeholder="you@example.com"
+                              type="tel"
+                              placeholder="(123) 456-7890"
                               {...field}
-                              className="bg-background/50"
+                              className="bg-background"
                             />
                           </FormControl>
                           <FormMessage />
@@ -135,15 +135,16 @@ export function Contact() {
                   </div>
                   <FormField
                     control={form.control}
-                    name="subject"
+                    name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Subject</FormLabel>
+                        <FormLabel>Email Address</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g., New Website Project"
+                            type="email"
+                            placeholder="you@example.com"
                             {...field}
-                            className="bg-background/50"
+                            className="bg-background"
                           />
                         </FormControl>
                         <FormMessage />
@@ -159,7 +160,7 @@ export function Contact() {
                         <FormControl>
                           <Textarea
                             placeholder="Tell us about your project..."
-                            className="min-h-[120px] bg-background/50"
+                            className="min-h-[120px] bg-background"
                             {...field}
                           />
                         </FormControl>
@@ -182,7 +183,7 @@ export function Contact() {
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     ) : (
                       <>
-                        Send Message & Get AI Response
+                        Get Free Quote
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </>
                     )}
