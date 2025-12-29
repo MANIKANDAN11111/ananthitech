@@ -16,6 +16,7 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 const navLinks = [
   { href: '#services', label: 'Services' },
   { href: '#portfolio', label: 'Projects' },
+  { href: '#careers', label: 'Careers' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -63,7 +64,7 @@ export function Header() {
           </div>
           <div>
             <span className="font-headline text-xl font-bold text-foreground sm:inline-block">
-              <span className="text-primary">Ananthi Software Solutions</span>
+              <span className="text-primary">Ananthi Software</span> Solutions
             </span>
           </div>
         </Link>
@@ -94,7 +95,7 @@ export function Header() {
                       </div>
                       <div>
                         <span className="font-headline text-xl font-bold text-foreground">
-                          <span className="text-primary">Ananthi Software Solutions</span>
+                          <span className="text-primary">Ananthi Software</span> Solutions
                         </span>
                       </div>
                   </Link>
