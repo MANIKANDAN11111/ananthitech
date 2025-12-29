@@ -6,6 +6,7 @@ import { Team } from '@/components/landing/team';
 import { Security } from '@/components/landing/security';
 import { Contact } from '@/components/landing/contact';
 import { Footer } from '@/components/landing/footer';
+import { Faq } from '@/components/landing/faq';
 
 export default function Home() {
   return (
@@ -15,8 +16,9 @@ export default function Home() {
         <Hero />
         <Services />
         <Portfolio />
-        <Team />
         <Security />
+        <Team />
+        <Faq />
         <Contact />
       </main>
       <Footer />

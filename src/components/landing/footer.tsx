@@ -1,17 +1,91 @@
 import Link from 'next/link';
-import { Code2 } from 'lucide-react';
+import { CodeXml, Github, Twitter, Linkedin } from 'lucide-react';
+import { Button } from '../ui/button';
 
 export function Footer() {
+  const socialLinks = [
+    {
+      href: '#',
+      icon: <Twitter className="h-5 w-5" />,
+      label: 'Twitter',
+    },
+    {
+      href: '#',
+      icon: <Github className="h-5 w-5" />,
+      label: 'GitHub',
+    },
+    {
+      href: '#',
+      icon: <Linkedin className="h-5 w-5" />,
+      label: 'LinkedIn',
+    },
+  ];
+
+  const footerLinks = [
+    { href: '#services', label: 'Services' },
+    { href: '#portfolio', label: 'Portfolio' },
+    { href: '#team', label: 'Team' },
+    { href: '#contact', label: 'Contact' },
+  ];
+
   return (
-    <footer className="border-t bg-secondary">
-      <div className="container py-8">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <Link href="/" className="flex items-center space-x-2">
-            <Code2 className="h-6 w-6 text-primary" />
-            <span className="font-headline text-lg font-bold">
-              Ananthi Digital Edge
-            </span>
-          </Link>
+    <footer className="w-full border-t border-border/50 bg-background">
+      <div className="container py-12">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div className="flex flex-col gap-4">
+            <Link href="/" className="flex items-center space-x-2">
+              <CodeXml className="h-8 w-8 text-accent" />
+              <span className="font-headline text-xl font-bold">
+                Ananthi Digital Edge
+              </span>
+            </Link>
+            <p className="max-w-xs text-muted-foreground">
+              Low-cost, high-security custom software solutions to elevate your
+              business.
+            </p>
+          </div>
+
+          <div className="md:justify-self-center">
+            <h4 className="font-headline text-lg font-semibold tracking-wider text-foreground">
+              Links
+            </h4>
+            <ul className="mt-4 space-y-2">
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-muted-foreground transition-colors hover:text-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:justify-self-end">
+            <h4 className="font-headline text-lg font-semibold tracking-wider text-foreground">
+              Connect
+            </h4>
+            <div className="mt-4 flex items-center space-x-2">
+              {socialLinks.map((social) => (
+                <Button
+                  asChild
+                  key={social.label}
+                  variant="outline"
+                  size="icon"
+                  className="bg-secondary text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  <a href={social.href} aria-label={social.label}>
+                    {social.icon}
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-border/50 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Ananthi Digital Edge. All rights
             reserved.

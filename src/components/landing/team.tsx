@@ -50,7 +50,7 @@ export function Team() {
                 animationClass="animate-fade-in-up"
                 delay={`${index * 0.2 + 0.4}s`}
               >
-                <Card className="overflow-hidden text-center">
+                <Card className="overflow-hidden text-center border-border/50 bg-secondary/30 transition-all duration-300 hover:shadow-xl hover:shadow-accent/10 hover:bg-secondary/50">
                   <CardHeader className="p-0">
                     {image && (
                       <div className="relative h-64 w-full">

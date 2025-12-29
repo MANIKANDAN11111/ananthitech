@@ -42,7 +42,7 @@ const projects = [
 
 export function Portfolio() {
   return (
-    <section id="portfolio" className="w-full bg-secondary py-20 md:py-32">
+    <section id="portfolio" className="w-full bg-background py-20 md:py-32">
       <div className="container">
         <div className="text-center">
           <AnimateOnScroll animationClass="animate-fade-in-up">
@@ -66,7 +66,7 @@ export function Portfolio() {
                 animationClass="animate-fade-in-up"
                 delay={`${index * 0.2 + 0.4}s`}
               >
-                <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
+                <Card className="flex h-full flex-col overflow-hidden border-border/50 bg-secondary/30 transition-shadow duration-300 hover:shadow-2xl hover:shadow-accent/10">
                   {image && (
                     <div className="relative h-48 w-full">
                       <Image

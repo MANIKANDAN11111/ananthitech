@@ -1,30 +1,24 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ArrowRight } from 'lucide-react';
 import { AnimateOnScroll } from '../animate-on-scroll';
 
 export function Hero() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-background');
-
   return (
-    <section className="relative h-[80vh] min-h-[600px] w-full">
-      {heroImage && (
-        <Image
-          src={heroImage.imageUrl}
-          alt={heroImage.description}
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint={heroImage.imageHint}
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/50 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-accent/30 opacity-50" />
-      <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-        <AnimateOnScroll animationClass="animate-fade-in-up" className="w-full">
-          <h1 className="font-headline text-4xl font-extrabold tracking-tight text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Innovative Software, Unbeatable Value
+    <section className="relative flex h-screen min-h-[700px] w-full items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-background" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
+      </div>
+
+      <div className="container relative z-10 flex flex-col items-center text-center">
+        <AnimateOnScroll
+          animationClass="animate-fade-in-up"
+          className="w-full"
+        >
+          <h1 className="font-headline text-5xl font-extrabold tracking-tighter text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+            Build. Launch.
+            <span className="text-accent"> Succeed.</span>
           </h1>
         </AnimateOnScroll>
         <AnimateOnScroll
@@ -32,9 +26,9 @@ export function Hero() {
           delay="0.2s"
           className="w-full"
         >
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-primary-foreground/90 md:text-xl">
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
             Ananthi Digital Edge delivers high-security, low-cost custom
-            software solutions to elevate your business.
+            software solutions that propel your business forward.
           </p>
         </AnimateOnScroll>
         <AnimateOnScroll
@@ -42,9 +36,14 @@ export function Hero() {
           delay="0.4s"
           className="w-full"
         >
-          <div className="mt-10">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
-              <Link href="#contact">Get a Free Quote</Link>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Button asChild size="lg">
+              <Link href="#contact">
+                Start Your Project <ArrowRight className="ml-2" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="#portfolio">View Our Work</Link>
             </Button>
           </div>
         </AnimateOnScroll>

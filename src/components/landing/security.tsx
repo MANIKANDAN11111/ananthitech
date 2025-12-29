@@ -24,12 +24,12 @@ const securityFeatures = [
 
 export function Security() {
   return (
-    <section className="w-full bg-secondary py-20 md:py-32">
+    <section className="w-full bg-secondary/30 py-20 md:py-32">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="space-y-4">
             <AnimateOnScroll animationClass="animate-fade-in-up">
-              <span className="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
+              <span className="rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
                 Security First
               </span>
             </AnimateOnScroll>
@@ -55,7 +55,9 @@ export function Security() {
                 delay={`${index * 0.2 + 0.6}s`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="mt-1 flex-shrink-0">{feature.icon}</div>
+                  <div className="mt-1 flex-shrink-0 rounded-lg bg-secondary p-3">
+                    {feature.icon}
+                  </div>
                   <div>
                     <h3 className="text-lg font-bold">{feature.title}</h3>
                     <p className="mt-1 text-muted-foreground">

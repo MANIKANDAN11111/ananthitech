@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Loader2, Send, Bot } from 'lucide-react';
+import { Loader2, Send, Bot, ArrowRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -17,7 +17,6 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -73,36 +72,31 @@ export function Contact() {
     <>
       <section id="contact" className="w-full py-20 md:py-32">
         <div className="container">
-          <div className="text-center">
-            <AnimateOnScroll animationClass="animate-fade-in-up">
-              <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-                Let's Build Together
-              </h2>
-            </AnimateOnScroll>
-            <AnimateOnScroll animationClass="animate-fade-in-up" delay="0.2s">
-              <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-                Have a project in mind? Fill out the form below to get a free
-                quote and an instant AI-powered initial response.
-              </p>
-            </AnimateOnScroll>
-          </div>
           <AnimateOnScroll
             animationClass="animate-fade-in-up"
-            delay="0.4s"
+            className="mx-auto max-w-4xl text-center"
+          >
+            <h2 className="font-headline text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+              Let's Build Your Vision
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+              Have an idea? We have the expertise. Fill out the form to get a
+              free quote and an instant AI-powered initial response.
+            </p>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll
+            animationClass="animate-fade-in-up"
+            delay="0.2s"
             className="mx-auto mt-12 max-w-xl"
           >
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline">
-                  Inquiry Form
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Form {...form}>
-                  <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className="space-y-6"
-                  >
+            <div className="rounded-lg border bg-secondary/30 p-8 shadow-2xl backdrop-blur-sm">
+              <Form {...form}>
+                <form
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="space-y-6"
+                >
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="name"
@@ -110,7 +104,11 @@ export function Contact() {
                         <FormItem>
                           <FormLabel>Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} />
+                            <Input
+                              placeholder="John Doe"
+                              {...field}
+                              className="bg-background/50"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -127,62 +125,71 @@ export function Contact() {
                               type="email"
                               placeholder="you@example.com"
                               {...field}
+                              className="bg-background/50"
                             />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="subject"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Subject</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g., New Website Project"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="message"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Your Message</FormLabel>
-                          <FormControl>
-                            <Textarea
-                              placeholder="Tell us about your project..."
-                              className="min-h-[120px]"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    {formError && (
-                      <p className="text-sm font-medium text-destructive">
-                        {formError}
-                      </p>
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="subject"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Subject</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g., New Website Project"
+                            {...field}
+                            className="bg-background/50"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
                     )}
-                    <Button type="submit" disabled={isLoading} className="w-full">
-                      {isLoading ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      ) : (
-                        <Send className="mr-2 h-4 w-4" />
-                      )}
-                      Send Message & Get AI Response
-                    </Button>
-                  </form>
-                </Form>
-              </CardContent>
-            </Card>
+                  />
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Your Message</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="Tell us about your project..."
+                            className="min-h-[120px] bg-background/50"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  {formError && (
+                    <p className="text-sm font-medium text-destructive">
+                      {formError}
+                    </p>
+                  )}
+                  <Button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full"
+                    size="lg"
+                  >
+                    {isLoading ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <>
+                        Send Message & Get AI Response
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </Form>
+            </div>
           </AnimateOnScroll>
         </div>
       </section>
@@ -199,7 +206,7 @@ export function Contact() {
               AI assistant. A team member will get back to you shortly.
             </DialogDescription>
           </DialogHeader>
-          <div className="prose prose-sm max-h-[60vh] overflow-y-auto rounded-md border bg-secondary/50 p-4">
+          <div className="prose prose-sm max-h-[60vh] overflow-y-auto rounded-md border bg-secondary/50 p-4 prose-invert">
             <p>{aiResponse}</p>
           </div>
         </DialogContent>
