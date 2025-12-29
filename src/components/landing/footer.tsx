@@ -12,17 +12,17 @@ import {
 export function Footer() {
   const socialLinks = [
     {
-      href: '#',
+      href: '/',
       icon: <Linkedin className="h-5 w-5" />,
       label: 'LinkedIn',
     },
     {
-      href: '#',
+      href: '/',
       icon: <Twitter className="h-5 w-5" />,
       label: 'Twitter',
     },
     {
-      href: '#',
+      href: '/',
       icon: <Github className="h-5 w-5" />,
       label: 'GitHub',
     },
