@@ -63,7 +63,7 @@ export function Header() {
           </div>
           <div>
             <span className="font-headline text-xl font-bold text-foreground sm:inline-block">
-              Ananthi Software
+              Ananthi Software <span className="text-primary">Solutions</span>
             </span>
           </div>
         </Link>
@@ -93,8 +93,8 @@ export function Header() {
                         <CodeXml className="h-6 w-6 text-primary-foreground" />
                       </div>
                       <div>
-                        <span className="font-headline text-xl font-bold text-primary">
-                          Ananthi Software
+                        <span className="font-headline text-xl font-bold text-foreground">
+                          Ananthi Software <span className="text-primary">Solutions</span>
                         </span>
                       </div>
                   </Link>
