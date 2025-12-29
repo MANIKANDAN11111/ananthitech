@@ -65,9 +65,6 @@ export function Header() {
             <span className="font-headline text-xl font-bold text-foreground sm:inline-block">
               Ananthi Software
             </span>
-             <span className="hidden sm:inline-block text-sm text-muted-foreground">
-                  Solutions
-                </span>
           </div>
         </Link>
         <nav className="hidden items-center space-x-1 md:ml-auto md:flex">
@@ -98,9 +95,6 @@ export function Header() {
                       <div>
                         <span className="font-headline text-xl font-bold text-primary">
                           Ananthi Software
-                        </span>
-                        <span className="block text-sm text-muted-foreground">
-                          Solutions
                         </span>
                       </div>
                   </Link>

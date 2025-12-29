@@ -43,7 +43,7 @@ export function Footer() {
             <Link href="/" className="flex items-center space-x-2">
               <div>
                 <span className="block font-headline text-2xl font-bold">
-                  Ananthi Software Solutions
+                  Ananthi Software
                 </span>
               </div>
             </Link>
@@ -106,7 +106,7 @@ export function Footer() {
 
         <div className="mt-12 border-t border-gray-800 pt-8 text-center">
           <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} Ananthi Software Solutions. All rights
+            © {new Date().getFullYear()} Ananthi Software. All rights
             reserved.
           </p>
         </div>
