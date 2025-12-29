@@ -1,5 +1,18 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, Smartphone, ShoppingCart } from 'lucide-react';
+'use client';
+
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Globe,
+  Smartphone,
+  ShoppingCart,
+  ReceiptText,
+  FilePlus,
+} from 'lucide-react';
 import { AnimateOnScroll } from '../animate-on-scroll';
 
 const services = [
@@ -21,6 +34,18 @@ const services = [
     description:
       'Developing secure, scalable eCommerce solutions to streamline your online sales and improve customer experience.',
   },
+  {
+    icon: <ReceiptText className="h-10 w-10 text-primary" />,
+    title: 'Billing POS',
+    description:
+      'Efficient point-of-sale and billing systems to optimize your retail or service operations.',
+  },
+  {
+    icon: <FilePlus className="h-10 w-10 text-primary" />,
+    title: 'Customized Billing Solutions',
+    description:
+      'Tailor-made billing software that fits your unique business workflow and financial processes.',
+  },
 ];
 
 export function Services() {
@@ -40,12 +65,12 @@ export function Services() {
             </p>
           </AnimateOnScroll>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <AnimateOnScroll
               key={service.title}
               animationClass="animate-fade-in-up"
-              delay={`${index * 0.2 + 0.4}s`}
+              delay={`${index * 0.15 + 0.4}s`}
             >
               <Card className="h-full transform-gpu border-border/50 bg-card transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <CardHeader className="items-center text-center">
