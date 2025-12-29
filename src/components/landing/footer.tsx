@@ -90,7 +90,7 @@ export function Footer() {
             <ul className="mt-4 space-y-4 text-gray-400">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <span>Thirunelveli, Suthamali</span>
+                <span>Thirunelveli, Suthamalli</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary" />

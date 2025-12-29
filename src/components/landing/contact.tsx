@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Loader2, Send, Bot, ArrowRight } from 'lucide-react';
+import { Loader2, ArrowRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -17,15 +17,8 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
 import { AnimateOnScroll } from '../animate-on-scroll';
-import { submitInquiryAndGetAIResponse } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -38,8 +31,8 @@ const formSchema = z.object({
 
 export function Contact() {
   const [isLoading, setIsLoading] = useState(false);
-  const [aiResponse, setAiResponse] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,16 +48,34 @@ export function Contact() {
     setIsLoading(true);
     setFormError(null);
 
-    const inquiryMessage = values.message || `Contact request from ${values.name}`;
+    try {
+      const response = await fetch('https://realestatebackend-8adg.onrender.com/api/clientcontact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: values.name,
+          mobileNo: values.phone,
+          email: values.email,
+          message: values.message,
+        }),
+      });
 
-    const result = await submitInquiryAndGetAIResponse(inquiryMessage);
-    setIsLoading(false);
+      if (!response.ok) {
+        throw new Error('Something went wrong. Please try again.');
+      }
 
-    if (result.error) {
-      setFormError(result.error);
-    } else if (result.response) {
-      setAiResponse(result.response);
+      toast({
+        title: 'Message Sent!',
+        description: 'Thank you for your inquiry. We will get back to you shortly.',
+      });
       form.reset();
+
+    } catch (error: any) {
+      setFormError(error.message || 'Failed to send message.');
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -81,7 +92,7 @@ export function Contact() {
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
               Have an idea? We have the expertise. Fill out the form to get a
-              free quote and an instant AI-powered initial response.
+              free quote.
             </p>
           </AnimateOnScroll>
 
@@ -194,24 +205,6 @@ export function Contact() {
           </AnimateOnScroll>
         </div>
       </section>
-
-      <Dialog open={!!aiResponse} onOpenChange={() => setAiResponse(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 font-headline">
-              <Bot className="h-6 w-6 text-accent" />
-              Automated Response
-            </DialogTitle>
-            <DialogDescription>
-              Thank you for your inquiry! Here is an initial response from our
-              AI assistant. A team member will get back to you shortly.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="prose prose-sm max-h-[60vh] overflow-y-auto rounded-md border bg-secondary/50 p-4 prose-invert">
-            <p>{aiResponse}</p>
-          </div>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }
