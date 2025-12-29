@@ -47,9 +47,8 @@ export function Contact() {
     setIsLoading(true);
 
     try {
-      await fetch('https://realestatebackend-8adg.onrender.com/api/clientcontact', {
+      const response = await fetch('https://realestatebackend-8adg.onrender.com/api/clientcontact', {
         method: 'POST',
-        mode: 'no-cors', // Allow sending the request without CORS preflight
         headers: {
           'Content-Type': 'application/json',
         },
@@ -61,7 +60,10 @@ export function Contact() {
         }),
       });
 
-      // With "no-cors", we can't read the response, so we assume success
+      if (!response.ok) {
+        throw new Error('Something went wrong. Please try again.');
+      }
+
       toast({
         title: 'Message Sent!',
         description: 'Thank you for your inquiry. We will get back to you shortly.',
@@ -69,12 +71,16 @@ export function Contact() {
       form.reset();
 
     } catch (error) {
-      // This catch block might not be triggered for network errors in "no-cors" mode,
-      // but it's good practice to keep it.
+       let errorMessage = 'Could not send your message. Please try again later.';
+      if (error instanceof Error) {
+        // This will likely be a generic network error message.
+        // For detailed CORS errors, the user needs to check the browser console.
+        errorMessage = `Failed to fetch. This might be a CORS issue on the backend.`;
+      }
       toast({
         variant: 'destructive',
         title: 'Uh oh! Something went wrong.',
-        description: 'Could not send your message. Please try again later.',
+        description: errorMessage,
       });
     } finally {
       setIsLoading(false);
