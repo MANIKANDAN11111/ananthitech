@@ -16,7 +16,7 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 const navLinks = [
   { href: '#services', label: 'Services' },
   { href: '#portfolio', label: 'Portfolio' },
-  { href: '#team', label: 'Team' },
+  { href: '#careers', label: 'Careers' },
   { href: '#faq', label: 'FAQ' },
 ];
 

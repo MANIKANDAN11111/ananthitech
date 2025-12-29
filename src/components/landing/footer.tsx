@@ -24,7 +24,7 @@ export function Footer() {
   const footerLinks = [
     { href: '#services', label: 'Services' },
     { href: '#portfolio', label: 'Portfolio' },
-    { href: '#team', label: 'Team' },
+    { href: '#careers', label: 'Careers' },
     { href: '#contact', label: 'Contact' },
   ];
 
