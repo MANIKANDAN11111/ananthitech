@@ -64,7 +64,7 @@ export function Header() {
           </div>
           <div>
             <span className="font-headline text-xl font-bold text-foreground sm:inline-block">
-              Ananthi Software <span className="text-primary">Solutions</span>
+              <span className="text-primary">Ananthi Software</span> Solutions
             </span>
           </div>
         </Link>
@@ -95,7 +95,7 @@ export function Header() {
                       </div>
                       <div>
                         <span className="font-headline text-xl font-bold text-foreground">
-                          Ananthi Software <span className="text-primary">Solutions</span>
+                          <span className="text-primary">Ananthi Software</span> Solutions
                         </span>
                       </div>
                   </Link>
