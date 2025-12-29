@@ -16,27 +16,24 @@ const projects = [
     title: 'E-commerce Platform',
     description:
       'A full-featured e-commerce site with a custom CMS and secure payment gateway integration.',
-    testimonial:
-      '"The team delivered a fantastic product that boosted our sales by 40%!"',
-    client: '- CEO, StyleHub',
   },
   {
     id: 'project-2',
     title: 'Fitness Tracker App',
     description:
       'A cross-platform mobile app for tracking workouts, meals, and progress with social features.',
-    testimonial:
-      '"Ananthi Software Solutions understood our vision perfectly. The app is a huge hit with our users."',
-    client: '- Founder, FitLife',
   },
   {
     id: 'project-3',
     title: 'Clinic Billing System',
     description:
       'A secure, HIPAA-compliant billing software for a multi-specialty clinic, simplifying patient invoicing.',
-    testimonial:
-      '"The billing software is robust, secure, and has saved us countless hours of manual work."',
-    client: '- Manager, HealthCare Clinic',
+  },
+  {
+    id: 'project-4',
+    title: 'Real Estate Software',
+    description:
+      'A comprehensive platform for property listings, virtual tours, and agent management.',
   },
 ];
 
@@ -57,7 +54,7 @@ export function Portfolio() {
             </p>
           </AnimateOnScroll>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
           {projects.map((project, index) => {
             const image = PlaceHolderImages.find((img) => img.id === project.id);
             return (
@@ -68,13 +65,13 @@ export function Portfolio() {
               >
                 <Card className="flex h-full flex-col overflow-hidden border bg-card transition-shadow duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                   {image && (
-                    <div className="relative h-48 w-full">
+                    <div className="relative h-64 w-full">
                       <Image
                         src={image.imageUrl}
                         alt={image.description}
                         fill
                         className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         data-ai-hint={image.imageHint}
                       />
                     </div>
@@ -85,16 +82,6 @@ export function Portfolio() {
                     </CardTitle>
                     <CardDescription>{project.description}</CardDescription>
                   </CardHeader>
-                  <CardContent className="flex-grow">
-                    <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
-                      {project.testimonial}
-                    </blockquote>
-                  </CardContent>
-                  <CardFooter>
-                    <p className="w-full text-right text-sm font-medium text-foreground">
-                      {project.client}
-                    </p>
-                  </CardFooter>
                 </Card>
               </AnimateOnScroll>
             );

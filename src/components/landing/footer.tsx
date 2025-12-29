@@ -1,9 +1,21 @@
 import Link from 'next/link';
-import { CodeXml, Github, Twitter, Linkedin } from 'lucide-react';
-import { Button } from '../ui/button';
+import {
+  CodeXml,
+  Github,
+  Twitter,
+  Linkedin,
+  MapPin,
+  Phone,
+  Mail,
+} from 'lucide-react';
 
 export function Footer() {
   const socialLinks = [
+    {
+      href: '#',
+      icon: <Linkedin className="h-5 w-5" />,
+      label: 'LinkedIn',
+    },
     {
       href: '#',
       icon: <Twitter className="h-5 w-5" />,
@@ -14,54 +26,55 @@ export function Footer() {
       icon: <Github className="h-5 w-5" />,
       label: 'GitHub',
     },
-    {
-      href: '#',
-      icon: <Linkedin className="h-5 w-5" />,
-      label: 'LinkedIn',
-    },
   ];
 
   const footerLinks = [
     { href: '#services', label: 'Services' },
-    { href: '#portfolio', label: 'Portfolio' },
-    { href: '#careers', label: 'Careers' },
-    { href: '#contact', label: 'Contact' },
+    { href: '#portfolio', label: 'Projects' },
+    { href: '#contact', label: 'Contact Us' },
+    { href: '#', label: 'Privacy Policy' },
   ];
 
   return (
-    <footer className="w-full border-t">
+    <footer className="w-full border-t bg-[#0D1A2E] text-white">
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="rounded-md bg-primary p-2">
-                <CodeXml className="h-6 w-6 text-primary-foreground" />
-              </div>
               <div>
-                <span className="block font-headline text-xl font-bold text-primary">
-                  Ananthi Software
-                </span>
-                <span className="block text-sm text-muted-foreground">
-                  Solutions
+                <span className="block font-headline text-2xl font-bold">
+                  Ananthi Software Solutions
                 </span>
               </div>
             </Link>
             <p className="max-w-xs text-muted-foreground">
-              Low-cost, high-security custom software solutions to elevate your
-              business.
+              Delivering low-cost, high-security software solutions with a
+              talented team and real-time project experience.
             </p>
+            <div className="mt-4 flex items-center space-x-2">
+              {socialLinks.map((social) => (
+                <a
+                  href={social.href}
+                  aria-label={social.label}
+                  key={social.label}
+                  className="rounded-full border border-gray-600 p-2 text-gray-400 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="md:justify-self-center">
-            <h4 className="font-headline text-lg font-semibold tracking-wider text-foreground">
-              Links
+            <h4 className="font-headline text-lg font-semibold tracking-wider">
+              Quick Links
             </h4>
             <ul className="mt-4 space-y-2">
               {footerLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground transition-colors hover:text-primary"
+                    className="text-gray-400 transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -70,30 +83,29 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:justify-self-end">
-            <h4 className="font-headline text-lg font-semibold tracking-wider text-foreground">
-              Connect
+          <div className="md:justify-self-start">
+            <h4 className="font-headline text-lg font-semibold tracking-wider">
+              Contact Us
             </h4>
-            <div className="mt-4 flex items-center space-x-2">
-              {socialLinks.map((social) => (
-                <Button
-                  asChild
-                  key={social.label}
-                  variant="outline"
-                  size="icon"
-                  className="text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                >
-                  <a href={social.href} aria-label={social.label}>
-                    {social.icon}
-                  </a>
-                </Button>
-              ))}
-            </div>
+            <ul className="mt-4 space-y-4 text-gray-400">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
+                <span>123 Tech Park, Software City, Bangalore, India</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-primary" />
+                <span>+91 98765 43210</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="h-5 w-5 text-primary" />
+                <span>info@ananthisoftware.com</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 border-t pt-8 text-center">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-12 border-t border-gray-800 pt-8 text-center">
+          <p className="text-sm text-gray-500">
             © {new Date().getFullYear()} Ananthi Software Solutions. All rights
             reserved.
           </p>

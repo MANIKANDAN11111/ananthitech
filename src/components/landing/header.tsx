@@ -15,9 +15,8 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 const navLinks = [
   { href: '#services', label: 'Services' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#careers', label: 'Careers' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#portfolio', label: 'Projects' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 export function Header() {
@@ -63,7 +62,7 @@ export function Header() {
             <CodeXml className="h-6 w-6 text-primary-foreground" />
           </div>
           <div>
-            <span className="hidden font-headline text-xl font-bold text-primary sm:inline-block">
+            <span className="font-headline text-xl font-bold text-foreground sm:inline-block">
               Ananthi Software
             </span>
              <span className="hidden sm:inline-block text-sm text-muted-foreground">
@@ -78,7 +77,7 @@ export function Header() {
           <div className="hidden md:block">
             <Button asChild>
               <Link href="#contact">
-                Get Free Quote <ArrowRight className="ml-2 h-4 w-4" />
+                Get Quote <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>

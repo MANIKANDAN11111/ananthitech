@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, Smartphone, ReceiptText } from 'lucide-react';
+import { Globe, Smartphone, ShoppingCart } from 'lucide-react';
 import { AnimateOnScroll } from '../animate-on-scroll';
 
 const services = [
@@ -16,10 +16,10 @@ const services = [
       'Building intuitive and powerful mobile applications for iOS and Android to connect with your customers on the go.',
   },
   {
-    icon: <ReceiptText className="h-10 w-10 text-primary" />,
-    title: 'Customized Billing Software',
+    icon: <ShoppingCart className="h-10 w-10 text-primary" />,
+    title: 'eCommerce Website Apps',
     description:
-      'Developing secure, low-cost billing software solutions designed to streamline your operations and improve cash flow.',
+      'Developing secure, scalable eCommerce solutions to streamline your online sales and improve customer experience.',
   },
 ];
 
