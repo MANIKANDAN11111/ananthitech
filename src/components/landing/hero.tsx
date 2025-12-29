@@ -14,7 +14,7 @@ export function Hero() {
           className="w-full"
         >
           <h1 className="font-headline text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
-            Transform Your Business with
+            <span className="text-primary">Transform Your Business with</span>
             <br />
             <span className="text-primary">Innovative Software</span>
           </h1>
